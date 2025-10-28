@@ -1,0 +1,409 @@
+---
+title: "Internettet og applikationer"
+subtitle: ""
+author: "Jeppe Fjeldgaard Qvist"
+date: today
+format: 
+  revealjs:
+    include-after-body: "resources/timer.html"
+    navigation-mode: linear
+    slide-number: c
+    show-slide-number: print
+    embed-resources: true
+    self-contained-math: true
+    smaller: true
+    scrollable: true
+    theme: default
+    include-in-header: 
+      - text: |
+          <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+          <style>
+          .reveal {
+            font-family: "Libre Baskerville", serif !important;
+          }
+          .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: "Libre Baskerville", serif !important;
+          }
+          .reveal .slides section {
+            overflow: visible !important;
+          }
+          .reveal ul, .reveal ol {
+            margin: 0.5em 0;
+            padding-left: 1.5em;
+            overflow: visible !important;
+          }
+          .reveal li {
+            margin-bottom: 0.25em;
+            overflow: visible !important;
+          }
+          </style>
+---
+
+## Kommunikations systemer?
+
+---
+
+> "At the source, they convert information into a representation that can be transmitted over some medium. At the destination, they convert that representation back into usable form"
+
+---
+
+
+## Wired vs. wireless networks 
+
+## Bandwith og (fiber)kabel forbindelser 
+
+speedtest.net 
+
+## Radio som databærer
+
+## Wifi 
+
+## Compression 
+
+## Kort introduktion til *internettet*
+
+> På dansk bruges ordet "internettet" typisk til at dække over flere ting: både infrastrukturen, der skaber koblingen mellem maskinerne ("har du internet?") samt indholdet på hjemmesider, som tilgås via browser ("jeg fandt det her på internettet"). På den måde kan man nemt glemme, at internettet består af mange komponenter.
+
+* Indholdet fra en hjemmeside befinder sig altid på en server, som er ejet af nogen.
+* Hver gang man besøger en hjemmeside, sender man en henvendelse, som skal bearbejdes af serveren
+
+---
+
+> Internettet er ikke en forbindelse mellem én computer og én central server. Det er et netværk med mange forbindelser og afhængigheder. Det betyder dermed at der ingen fælles "telefonbog" er for internettet.
+
+## Not a giant network nor a giant computer
+
+[https://www.historyofinformation.com/detail.php?id=4988](https://www.historyofinformation.com/detail.php?id=4988)
+
+## Protocol lag 
+
+## The internet of things (IoT)
+
+## W3
+
+## Anonymitet 
+
+panopticlick.eff.org
+
+## Legalitet og `robots.txt`
+
+#### Copyright
+
+* Information og materiale, som virksomheder, organisationer, privatpersoner mm. lægger på offentligt tilgængelige hjemmesider er stadig ejet af disse entiteter!
+* Mange hjemmesider har brugsbetingelser, der frabeder eller forbyder sig web scraping (da man nemt kan stjæle andres materiale på denne måde)
+
+#### Persondata
+
+* Data på sociale medier er en gevaldig gråzone ift. persondata
+* Som udgangspunkt har man hjemmel til at behandle data, som personer har frivilligt har gjort offentligt tilgængeligt
+* MEN: Hvornår kan noget siges at være "offentligt" på sociale medier, og er personen opmærksom på, at de har gjort det offentligt?
+* Offentliggjort persondata er i øvrigt stadig persondata, så krav til opbevaring og oplysningspligt gælder i princippet stadig
+
+---
+
+#### "Hacking"
+
+* Indholdet fra en hjemmeside befinder sig altid på en server, som er ejet af nogen.
+* Hver gang man besøger en hjemmeside, sender man en henvendelse, som skal bearbejdes af serveren
+* Jo flere henvendelser, jo mere belastet bliver serveren (tænk på når der er årsopgørelse)
+* Python gør det nemt for os at skrive kommandoer, som sender ufatteligt mange henvendelser på meget kort tid.
+
+**Dette kan betragtes som et angreb og et forsøg på at overbelaste serveren, hvilket er ulovligt!!**
+
+---
+
+#### `robots.txt`
+
+::: {.incremental}
+*`robots.txt` er en gammel konvention til at sætte betingelser for, hvad en bot (altså en scraper) må på hjemmesiden.*      
+
+* Det er ikke et juridisk dokument, så man kan ikke retsforfølges for ikke at følge robots.txt, men typisk hænger robots.txt sammen med brugsbetingelserne (som man i nogen tilfælde kan retsforfølges på baggrund af).       
+
+  * `"User-agent"`: Hvem gælder betingelserne for? (typisk navnet på en bestemt bot, en type browser eller andet)      
+    * `"*"` betyder alle     
+  * `"Disallow"`: Hvilke dele af hjemmesiden, må bots ikke tilgå?     
+  * `"/"` betyder hele hjemmesiden     
+  * `"Disallow"` vægter højere end `"Allow"`     
+  * `"Allow"`: Hvilke dele af hjemmesiden, må bots gerne tilgå? (hvis ikke angivet, er alt ikke listet under "Disallow" tilladt)     
+:::
+
+---
+
+::: {style="font-size: 1.7em;"}
+```
+User-agent: *
+Disallow: /lyricsdb/
+Disallow: /song/
+Allow: /
+```
+:::
+
+## Tilgå internettet med Python
+
+*To skridt er involveret i at samle data fra internettet:*
+
+1. *Send* (http) request (**GET** eller **POST**)
+
+2. *Behandl* indhold
+  * For scraping: Kildekode (**HTML**)
+  * For API'er: Afhænger af API (ofte i JSON format)
+
+Ved API'er bruger man længst tid på `1` (hvordan virker API'en, og hvordan formulerer jeg den rigtige forespørgsel?)
+
+Ved scraping bruger man længst tid på `2` (hvordan sorterer jeg i hjemmesidens kildekode?)
+
+## HTTP requests
+
+**Request**
+
+* Det, som vi afsender
+* **GET** requests: Typisk brugt for at anmode om information (API og browser)
+* **POST** requests: Typisk brugt for at tilføje noget
+  * (Grundet begrænsninger ved GET requests, bruges POST requests også nogen gange til at hente information fra API'er)
+
+
+**Response**
+
+  * Det, som returneres
+  * **Data** af en eller anden form---afhænger af modtagende server
+
+## Statuskoder
+
+*En HTTP request returnerer altid en statuskode.*
+
+* Statuskode der starter med 2 eller 3: Request successful
+  * E.g.: `200 = "OK"`
+* Statuskode der starter med 4: Request har fejlet ("client-side", fx 404).
+* Statuskode der starter med 5: Request har fejlet (server-side)
+
+## Requests med `requests`
+
+`requests` indeholder funktioner til at sende HTTP requests.      
+
+En browser sender en GET request, når den skal "hente" en hjemmeside:      
+
+```{python}
+#| echo: true
+#| eval: true
+#| include: true
+
+import requests
+
+r = requests.get("https://www.aau.dk")
+```
+
+`r` er nu en "response" class med forskellige attributter; fx .status_code:
+
+```{python}
+#| echo: true
+#| eval: true
+#| include: true
+
+r.status_code
+```
+
+--- 
+
+`.content` giver indholdet (her HTML kildekode):
+
+```{python}
+#| echo: true
+#| eval: true
+#| include: true
+
+r.content[0:1000]
+```
+
+## Introduktion til HTML
+
+* Når man arbejder med "rå" web scraping, er materialet man får tilbage i form af rå kildekode.
+* Det ville være meget besværligt at sortere i rå kildekode, som det ser ud.
+  * HTML har en struktur, som kan "udnyttes" til at filtrere unødvendig information fra.
+
+---
+
+*Rå html:*
+```{html}
+    <html>
+        <body>
+            <div id="convo1">
+                <p class="kenobi">Hello There!</p>
+            </div>
+            <div id="convo2">
+                <p class="grievous">General Kenobi!</p>
+            </div>
+            <div id="convo3">
+                <p class="kenobi">So Uncivilized!</p>
+            </div>
+        </body>
+    </html>
+```
+
+*"Rendered" html:*
+
+```{html}
+Hello There!
+
+General Kenobi!
+
+So Uncivilized!
+```
+
+---
+
+*HTML står for "Hyper-Text Markup Language". Det bruges til at strukturere indhold på hjemmesider.*
+
+* HTML er opbygget af "tags" angivet med <> og </>. Disse fortæller hvilken type indhold, der er tale om. `<p>` er for eksempel "paragraph" (tekstafnit).
+
+* Typiske tags: `h1` for overskrifter (og `h2`, `h3` osv.), `a` for links og `div` for "division" eller adskillelse.
+
+* HTML har en træ-lignende struktur. Tags befinder sig inde i andre tags.
+  * "Siblings"/"Søskende": Tags på samme niveau
+  * "Children"/"Børn": Tags under/inden i et andet tag
+  * "Parents"/"Forældre": Tags over/uden for et andet tag
+
+---
+
+*HTML bruger "attributes" til både at differentiere mellem den samme type tag og til at tilføje yderligere information til et tag*.
+
+* Opbyggeren af en hjemmeside kan selv navngive attributes, men visse standarder går igen:
+  * **id attribute**: Giver tags unikt id (ideelt set)
+  * **class attribute**: Differentierer typisk mellem forskellige tags af samme type - fx for at give forskellig styling/formatering
+  * **href attribute**: Indeholder URL som hyperlink refererer til (typisk en del af et a tag)
+
+
+
+## API-kald i Python
+
+**API:** *Application Programming Interface - henviser generelt til system-til-system "sprog" (ikke kun databaser).*
+
+API'er er forskellige men indeholder typisk de samme delkomponenter:
+
+* **Request**: Brug af API involverer at sende HTTP request (GET eller POST).
+* **Endpoint**: API'er består typisk af flere endpoints. Disse er blot URL'er.
+* **Parametre**: Parametre er de argumetnter, som endpointet accepterer. Via disse formuleres, hvad der efterspørges af API'en. 
+* **Autentificeirng**: Mange API'er kræver autentificering. Dette kan være HTTPS autentificering (brugernavn og kodeord) eller autentificering via tokens. Tokens er unikke nøgler, der identificerer, hvem eller hvad der laver request/henvendelse via API'en.
+
+---
+
+> Når vi scraper websites, sender vores Python-kode HTTP GET-forespørgsler til webservere og modtager HTML-sider tilbage. APIs fungerer på samme måde, men returnerer strukturerede data (ofte JSON) i stedet for HTML.
+
+## Hvordan bruges API'er?
+
+API'er (til databaser) er meget forskellige, men indeholder typisk de samme følgende grundkomponenter:
+
+**Request:** Ligesom al anden kommunikation med internettet, involverer brug af API at sende en *request* (GET eller POST) til en server. 
+
+**Endpoint:** API'er indeholder typisk flere forskellige *endpoints*. Tænk på disse som "haner", man kan koble sig på, for at udtrække data. Endpoints er URL'er, som en request skal sendes til.
+
+**Parameters:** Parametre er de argumenter eller indstillinger, som endpoint accepterer eller forventer. Nogle er krævet for overhovedet at få data tilbage, andre er valgfrie.
+
+**Authentication:** De fleste API'er kræver en eller anden form for autentificering. Man ser typisk to former for autentificering: HTTPS autentificering (brugernavn og adgangskode) og autentificering via "tokens". Tokens er unikke "nøgler" - en samling af tekst, tegn og tal, som for serveren unikt identificerer, hvem der sender henvendelsen.
+
+## Ekesempel 1: Brug af Statistikbankens API
+
+Link til API dokumentation: https://www.dst.dk/en/Statistik/brug-statistikken/muligheder-i-statistikbanken/api
+
+Man kan tilgå data i Statistikbanken via API.
+
+I det følgende ses nogle eksempler på at bruge API'en via Python.
+
+*Bemærk*: Denne API kræver ikke autentificering
+
+```{html}
+import requests
+from io import StringIO
+import pandas as pd
+```
+
+
+## Eksempel 2: Brug af Danmarks Adresser Web API (DAWA)
+
+Link til API dokumentation: https://dawadocs.dataforsyningen.dk/dok/api/
+
+Danmarks Adresser Web API (DAWA) kan bruges til at hente data om samt søge efter adresser i Danmark.
+
+*Bemærk:* Denne API kræver ikke autentificering.
+
+
+```{html}
+adress_end = 'https://api.dataforsyningen.dk/adresser' # endpoint til at søge på adresser (API'en har andre endpoints)
+
+# parametre/indstillinger til søgning (se dokumentation)
+parameters = {'q': 'Solsort*',  # søg efter adresser der indeholder Solsort
+              'kommunekode': '0851'} # søg i kommunekode 0851 (Aalborg)
+
+data_req = requests.get(adress_end, params = parameters)
+```
+
+
+```{html}
+data_req.status_code # gik henvendelse igennem?
+```
+
+
+
+```{html}
+# Check den faktiske response
+print(f"Status code: {data_req.status_code}")
+print(f"Content-Type: {data_req.headers.get('Content-Type')}")
+print(f"Response size: {len(data_req.content)} bytes")
+print(f"First 1000 characters: {data_req.text[:1000]}")
+```
+
+
+```{html}
+data = data_req.json() # data returneres som standard som JSON (tages ud på denne måde)
+```
+
+
+```{html}
+print(data[:1])
+```
+
+```{html}
+len(data) # hvor mange hits?
+```
+
+
+```{html}
+data[0].keys() # hvilke oplysninger/variable?
+```
+
+```{html}
+adress_end = 'https://api.dataforsyningen.dk/adresser' # endpoint til at søge på adresser (API'en har andre endpoints)
+
+# parametre/indstillinger til søgning (se dokumentation)
+parameters = {'q': 'Solsort*', # søg efter adresser der indeholder Solsort
+              'kommunekode': '0851', # søg i kommunekode 0851 (Aalborg)
+              'struktur': 'flad'} # send data tilbage i "flad" struktur (data er ikke "nestet" og kan konverteres direkte til tabel)
+
+data_req = requests.get(adress_end, params = parameters)
+```
+
+```{html}
+data = data_req.json() # data tages stadig ud som JSON, nu er det blot et JSON records format
+```
+
+```{html}
+data_df = pd.DataFrame(data)
+```
+
+```{html}
+data_df.head()
+```
+
+
+
+
+
+## Net neutrality og internettets fremtid
+
+
+
+
+
+
+
+
+
