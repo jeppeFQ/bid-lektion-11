@@ -1,5 +1,5 @@
 ---
-title: "Internettet og applikationer"
+title: "Internettet"
 subtitle: ""
 author: "Jeppe Fjeldgaard Qvist"
 date: today
@@ -41,24 +41,115 @@ format:
 
 ## Kommunikations systemer?
 
+Kommunikationssystemer gør det muligt at overføre information mellem enheder.
+
+De består af tre hovedkomponenter:
+
+* **Kilden**: Hvor information opstår
+* **Mediet**: Kanalen som information sendes igennem (kabler, radiobølger)
+* **Destinationen**: Hvor information modtages og fortolkes
+
+Effektiviteten af et kommunikationssystem afhænger af hastighed, stabilitet og kapacitet.
+
 ---
 
 > "At the source, they convert information into a representation that can be transmitted over some medium. At the destination, they convert that representation back into usable form"
 
 ---
 
+## Wired vs. wireless networks
 
-## Wired vs. wireless networks 
+**Kablede netværk (Wired)**
 
-## Bandwith og (fiber)kabel forbindelser 
+* Fysisk forbindelse via kabler (ethernet, fiber)
+* Højere hastigheder og mere stabil forbindelse
+* Mindre påvirket af interferens
+* **Begrænsninger**: Kræver fysisk infrastruktur, mindre mobilitet
 
-speedtest.net 
+**Trådløse netværk (Wireless)**
+
+* Kommunikation via radiobølger (WiFi, mobilnetværk)
+* Større mobilitet og fleksibilitet
+* Lettere at installere og udvide
+* **Udfordringer**: Lavere hastigheder, interferens, sikkerhed
+
+*Valget afhænger af behov for hastighed, mobilitet og sikkerhed*
+
+
+## Bandwidth og (fiber)kabel forbindelser
+
+**Bandwidth (båndbredde)**
+
+* Måles i Mbit/s (megabit per sekund) eller Gbit/s
+* Angiver hvor meget data der kan overføres per sekund
+* Påvirker download- og uploadhastigheder
+* Typiske hastigheder i Danmark: 50-1000 Mbit/s
+
+**Fiberkabel forbindelser**
+
+* Bruger lyslederkabler (optisk fiber) til datatransmission
+* Data sendes med lysets hastighed gennem glastynde fibre
+* Hastigheder op til 1000-5000 Mbit/s
+* Symmetriske hastigheder: samme upload og download
+* Stabilitet: ikke påvirket af elektrisk interferens
+* Dækker meget af Danmark og udvides fortsat
+
+*Test din hastighed på [speedtest.net](www.speedtest.net)*
 
 ## Radio som databærer
 
-## Wifi 
+Radiobølger kan bære digitale data:
 
-## Compression 
+* Elektromagnetiske bølger i forskellige frekvenser
+* Forskellige bånd til forskellige formål:
+  * FM-radio: 88-108 MHz
+  * WiFi: 2.4 GHz og 5 GHz
+  * Mobilnetværk: forskellige bånd (700 MHz - 3.5 GHz for 4G/5G)
+
+**Fordele**: Trådløs transmission, mobilitet, nem installation
+
+**Udfordringer**: Interferens, begrænsninger i rækkevidde, lavere hastigheder end fiber
+
+Frekvens og signalstyrke påvirker kvaliteten af datatransmissionen.
+
+## WiFi
+
+WiFi er en trådløs netværksteknologi baseret på IEEE 802.11 standarder:
+
+**Frekvenser**
+
+* 2.4 GHz: Længere rækkevidde, men lavere hastighed og mere interferens
+* 5 GHz: Kortere rækkevidde, men højere hastighed og mindre interferens
+
+**WiFi generationer**
+
+* WiFi 4 (802.11n): Op til 600 Mbit/s
+* WiFi 5 (802.11ac): Op til 3.5 Gbit/s
+* WiFi 6 (802.11ax): Op til 9.6 Gbit/s, bedre håndtering af mange enheder
+
+Router placering og vægtykkelse påvirker signal styrken betydeligt.
+
+## Compression
+
+Komprimering reducerer filstørrelse ved at fjerne redundant information:
+
+**Lossless compression** (tabsfri)
+
+* Al original information bevares
+* Mindre komprimeringsgrad
+* Eksempler: ZIP, PNG, FLAC
+
+**Lossy compression** (tabsbehæftet)
+
+* Noget information går tabt (typisk umærkelig)
+* Større komprimeringsgrad
+* Eksempler: JPEG, MP3, MP4
+
+**Hvorfor er det vigtigt?**
+
+* Reducerer båndbreddebrug ved transmission
+* Gør streaming og downloads hurtigere
+* Sparer lagerplads
 
 ## Kort introduktion til *internettet*
 
@@ -66,24 +157,95 @@ speedtest.net
 
 * Indholdet fra en hjemmeside befinder sig altid på en server, som er ejet af nogen.
 * Hver gang man besøger en hjemmeside, sender man en henvendelse, som skal bearbejdes af serveren
-
----
-
-> Internettet er ikke en forbindelse mellem én computer og én central server. Det er et netværk med mange forbindelser og afhængigheder. Det betyder dermed at der ingen fælles "telefonbog" er for internettet.
+* Internettet er ikke en forbindelse mellem én computer og én central server. Det er et netværk med mange forbindelser og afhængigheder. Det betyder dermed at der ingen fælles "telefonbog" er for internettet.
 
 ## Not a giant network nor a giant computer
 
-[https://www.historyofinformation.com/detail.php?id=4988](https://www.historyofinformation.com/detail.php?id=4988)
+Internettet er hverken ét gigantisk netværk eller én stor computer:
 
-## Protocol lag 
+**Decentraliseret struktur**
 
-## The internet of things (IoT)
+* Bestående af tusindvis af sammenkoblede netværk
+* Hver organisation/udbyder opererer sit eget netværk
+* Netværkene kommunikerer via standardprotokoller (TCP/IP)
+
+**Packet switching**
+
+* Data opdeles i små pakker
+* Hver pakke finder sin egen vej til destinationen
+* Pakker samles igen ved modtageren
+
+**Redundans og robusthed**
+
+* Ingen enkelt fejlpunkt
+* Hvis én forbindelse fejler, finder data en anden vej
+
+*Se mere: [https://www.historyofinformation.com/detail.php?id=4988](https://www.historyofinformation.com/detail.php?id=4988)*
 
 ## W3
 
-## Anonymitet 
+W3 (World Wide Web) er ikke det samme som internettet:
 
-panopticlick.eff.org
+* Opfundet af Tim Berners-Lee i 1989 ved CERN
+* System af sammenkoblede hyperdokumenter tilgået via internettet
+* Bygger på tre teknologier:
+  * **HTML**: Strukturerer indhold
+  * **URL**: Adresser til ressourcer
+  * **HTTP**: Protokol til at hente dokumenter
+
+**Web vs. Internet**
+
+* Internettet er infrastrukturen (netværket)
+* WWW er en service der kører på internettet
+* Andre services: email, FTP, streaming
+
+**W3C** (World Wide Web Consortium) udvikler web-standarder.
+
+## Anonymitet
+
+Anonymitet på internettet er begrænset:
+
+* IP-adresser: identificerer din netværksforbindelse
+* Cookies: små datafiler der sporer din adfærd
+* Browser fingerprinting: unik identifikation baseret på browser-konfiguration
+* Digital fingerprinting kombinerer: browser version, skærmopløsning, tidszoner, installerede plugins, fonts, osv.
+
+**Test din sporbarhed**
+
+* [panopticlick.eff.org](panopticlick.eff.org) viser hvor unik din browser er
+* Jo mere unik, jo lettere at spore
+
+**Mere privatliv**
+
+* VPN skjuler IP-adresse
+* Tor-browseren gør fingerprinting sværere
+* Privacy-fokuserede browsere (Brave, Firefox med indstillinger)
+* Bloker third-party cookies
+
+Perfekt anonymitet er meget svært at opnå online.
+
+## The internet of things (IoT)
+
+IoT refererer til fysiske objekter med internet-forbindelse:
+
+**Eksempler**
+
+* Smart home: termostater, lyspærer, kameraer
+* Wearables: smartwatches, fitness trackere
+* Industri: sensorer i maskiner og produktionslinjer
+* Sundhed: fjernmonitorering af patienter
+
+**Karakteristika**
+
+* Indsamler og sender data automatisk
+* Kan fjernstyres og automatiseres
+* Ofte ressourcebegrænsede enheder
+
+**Udfordringer**
+
+* Sikkerhed: mange IoT-enheder har svage sikkerhedsmekanismer
+* Privacy: konstant dataindsamling
+* Standardisering: mange forskellige protokoller og systemer
 
 ## Legalitet og `robots.txt`
 
@@ -101,33 +263,11 @@ panopticlick.eff.org
 
 ---
 
-#### "Hacking"
-
-* Indholdet fra en hjemmeside befinder sig altid på en server, som er ejet af nogen.
-* Hver gang man besøger en hjemmeside, sender man en henvendelse, som skal bearbejdes af serveren
-* Jo flere henvendelser, jo mere belastet bliver serveren (tænk på når der er årsopgørelse)
-* Python gør det nemt for os at skrive kommandoer, som sender ufatteligt mange henvendelser på meget kort tid.
-
-**Dette kan betragtes som et angreb og et forsøg på at overbelaste serveren, hvilket er ulovligt!!**
-
----
-
 #### `robots.txt`
 
-::: {.incremental}
 *`robots.txt` er en gammel konvention til at sætte betingelser for, hvad en bot (altså en scraper) må på hjemmesiden.*      
 
 * Det er ikke et juridisk dokument, så man kan ikke retsforfølges for ikke at følge robots.txt, men typisk hænger robots.txt sammen med brugsbetingelserne (som man i nogen tilfælde kan retsforfølges på baggrund af).       
-
-  * `"User-agent"`: Hvem gælder betingelserne for? (typisk navnet på en bestemt bot, en type browser eller andet)      
-    * `"*"` betyder alle     
-  * `"Disallow"`: Hvilke dele af hjemmesiden, må bots ikke tilgå?     
-  * `"/"` betyder hele hjemmesiden     
-  * `"Disallow"` vægter højere end `"Allow"`     
-  * `"Allow"`: Hvilke dele af hjemmesiden, må bots gerne tilgå? (hvis ikke angivet, er alt ikke listet under "Disallow" tilladt)     
-:::
-
----
 
 ::: {style="font-size: 1.7em;"}
 ```
@@ -140,27 +280,11 @@ Allow: /
 
 ## Tilgå internettet med Python
 
-*To skridt er involveret i at samle data fra internettet:*
-
-1. *Send* (http) request (**GET** eller **POST**)
-
-2. *Behandl* indhold
-  * For scraping: Kildekode (**HTML**)
-  * For API'er: Afhænger af API (ofte i JSON format)
-
-Ved API'er bruger man længst tid på `1` (hvordan virker API'en, og hvordan formulerer jeg den rigtige forespørgsel?)
-
-Ved scraping bruger man længst tid på `2` (hvordan sorterer jeg i hjemmesidens kildekode?)
-
 ## HTTP requests
 
 **Request**
 
-* Det, som vi afsender
 * **GET** requests: Typisk brugt for at anmode om information (API og browser)
-* **POST** requests: Typisk brugt for at tilføje noget
-  * (Grundet begrænsninger ved GET requests, bruges POST requests også nogen gange til at hente information fra API'er)
-
 
 **Response**
 
@@ -214,13 +338,7 @@ r.status_code
 r.content[0:1000]
 ```
 
-## Introduktion til HTML
-
-* Når man arbejder med "rå" web scraping, er materialet man får tilbage i form af rå kildekode.
-* Det ville være meget besværligt at sortere i rå kildekode, som det ser ud.
-  * HTML har en struktur, som kan "udnyttes" til at filtrere unødvendig information fra.
-
----
+## HTML
 
 *Rå html:*
 ```{html}
@@ -257,22 +375,6 @@ So Uncivilized!
 
 * Typiske tags: `h1` for overskrifter (og `h2`, `h3` osv.), `a` for links og `div` for "division" eller adskillelse.
 
-* HTML har en træ-lignende struktur. Tags befinder sig inde i andre tags.
-  * "Siblings"/"Søskende": Tags på samme niveau
-  * "Children"/"Børn": Tags under/inden i et andet tag
-  * "Parents"/"Forældre": Tags over/uden for et andet tag
-
----
-
-*HTML bruger "attributes" til både at differentiere mellem den samme type tag og til at tilføje yderligere information til et tag*.
-
-* Opbyggeren af en hjemmeside kan selv navngive attributes, men visse standarder går igen:
-  * **id attribute**: Giver tags unikt id (ideelt set)
-  * **class attribute**: Differentierer typisk mellem forskellige tags af samme type - fx for at give forskellig styling/formatering
-  * **href attribute**: Indeholder URL som hyperlink refererer til (typisk en del af et a tag)
-
-
-
 ## API-kald i Python
 
 **API:** *Application Programming Interface - henviser generelt til system-til-system "sprog" (ikke kun databaser).*
@@ -284,40 +386,44 @@ API'er er forskellige men indeholder typisk de samme delkomponenter:
 * **Parametre**: Parametre er de argumetnter, som endpointet accepterer. Via disse formuleres, hvad der efterspørges af API'en. 
 * **Autentificeirng**: Mange API'er kræver autentificering. Dette kan være HTTPS autentificering (brugernavn og kodeord) eller autentificering via tokens. Tokens er unikke nøgler, der identificerer, hvem eller hvad der laver request/henvendelse via API'en.
 
----
+## API'er som et abstraktionslag over databaser
 
-> Når vi scraper websites, sender vores Python-kode HTTP GET-forespørgsler til webservere og modtager HTML-sider tilbage. APIs fungerer på samme måde, men returnerer strukturerede data (ofte JSON) i stedet for HTML.
+* De skjuler den underliggende database-struktur
+* Gør data tilgængelige på en kontrolleret måde
 
-## Hvordan bruges API'er?
+## API'er som abstraktionslag over SQL-databaser
 
-API'er (til databaser) er meget forskellige, men indeholder typisk de samme følgende grundkomponenter:
+Mange API'er fungerer som et lag mellem brugeren og en SQL-database:
 
-**Request:** Ligesom al anden kommunikation med internettet, involverer brug af API at sende en *request* (GET eller POST) til en server. 
+**Hvad sker der bag kulisserne?**
 
-**Endpoint:** API'er indeholder typisk flere forskellige *endpoints*. Tænk på disse som "haner", man kan koble sig på, for at udtrække data. Endpoints er URL'er, som en request skal sendes til.
-
-**Parameters:** Parametre er de argumenter eller indstillinger, som endpoint accepterer eller forventer. Nogle er krævet for overhovedet at få data tilbage, andre er valgfrie.
-
-**Authentication:** De fleste API'er kræver en eller anden form for autentificering. Man ser typisk to former for autentificering: HTTPS autentificering (brugernavn og adgangskode) og autentificering via "tokens". Tokens er unikke "nøgler" - en samling af tekst, tegn og tal, som for serveren unikt identificerer, hvem der sender henvendelsen.
-
-## Ekesempel 1: Brug af Statistikbankens API
-
-Link til API dokumentation: https://www.dst.dk/en/Statistik/brug-statistikken/muligheder-i-statistikbanken/api
-
-Man kan tilgå data i Statistikbanken via API.
-
-I det følgende ses nogle eksempler på at bruge API'en via Python.
-
-*Bemærk*: Denne API kræver ikke autentificering
-
-```{html}
-import requests
-from io import StringIO
-import pandas as pd
+::: {.columns}
+::: {.column width="50%"}
+**Python-kode:**
+```{python}
+#| echo: true
+#| eval: false
+parameters = {
+    'q': 'Solsort*',
+    'kommunekode': '0851'
+}
+requests.get(endpoint, 
+             params=parameters)
 ```
+:::
 
+::: {.column width="50%"}
+**På serveren (ca...):**
+```{sql}
+SELECT * 
+FROM adresser 
+WHERE vejnavn LIKE 'Solsort%' 
+  AND kommunekode = '0851';
+```
+:::
+:::
 
-## Eksempel 2: Brug af Danmarks Adresser Web API (DAWA)
+## Eksempel: Brug af Danmarks Adresser Web API (DAWA)
 
 Link til API dokumentation: https://dawadocs.dataforsyningen.dk/dok/api/
 
@@ -325,8 +431,9 @@ Danmarks Adresser Web API (DAWA) kan bruges til at hente data om samt søge efte
 
 *Bemærk:* Denne API kræver ikke autentificering.
 
-
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 adress_end = 'https://api.dataforsyningen.dk/adresser' # endpoint til at søge på adresser (API'en har andre endpoints)
 
 # parametre/indstillinger til søgning (se dokumentation)
@@ -336,41 +443,58 @@ parameters = {'q': 'Solsort*',  # søg efter adresser der indeholder Solsort
 data_req = requests.get(adress_end, params = parameters)
 ```
 
+---
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 data_req.status_code # gik henvendelse igennem?
 ```
 
+---
 
-
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 # Check den faktiske response
-print(f"Status code: {data_req.status_code}")
+print(f"Status kode: {data_req.status_code}")
 print(f"Content-Type: {data_req.headers.get('Content-Type')}")
-print(f"Response size: {len(data_req.content)} bytes")
-print(f"First 1000 characters: {data_req.text[:1000]}")
+print(f"fil størrelse: {len(data_req.content)} bytes")
+print(f"Første 1000 tegn: {data_req.text[:1000]}")
 ```
 
+---
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 data = data_req.json() # data returneres som standard som JSON (tages ud på denne måde)
 ```
 
-
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 print(data[:1])
 ```
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 len(data) # hvor mange hits?
 ```
 
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 data[0].keys() # hvilke oplysninger/variable?
 ```
 
-```{html}
+---
+
+```{python}
+#| echo: true
+#| eval: true
 adress_end = 'https://api.dataforsyningen.dk/adresser' # endpoint til at søge på adresser (API'en har andre endpoints)
 
 # parametre/indstillinger til søgning (se dokumentation)
@@ -381,23 +505,90 @@ parameters = {'q': 'Solsort*', # søg efter adresser der indeholder Solsort
 data_req = requests.get(adress_end, params = parameters)
 ```
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
 data = data_req.json() # data tages stadig ud som JSON, nu er det blot et JSON records format
 ```
 
-```{html}
+```{python}
+#| echo: true
+#| eval: true
+import pandas as pd
 data_df = pd.DataFrame(data)
 ```
 
-```{html}
+---
+
+```{python}
+#| echo: true
+#| eval: true
 data_df.head()
 ```
 
+## SQL!!
+
+* Vi sender HTTP requests med parametre (fx `?q=Solsort*&kommunekode=0851`)
+* API'en modtager og parser parametrene
+* På server-siden oversættes (ofte) disse parametre til SQL-queries
+* SQL-queryen køres mod databasen
+* Resultatet pakkes om til JSON/XML og sendes tilbage
 
 
+---
+
+```{python}
+#| echo: true
+#| eval: false
+parameters = {'q': 'Solsort*', 'kommunekode': '0851'}
+data_req = requests.get(adress_end, params=parameters)
+```
+
+Bag kulisserne på serveren sker *formentlig* noget lignende:
+
+```{sql}
+SELECT * FROM adresser 
+WHERE vejnavn LIKE 'Solsort%' 
+AND kommunekode = '0851';
+```
+
+## Hvorfor API'er i stedet for direkte SQL-adgang?
+
+1. **Kontrol**: Ejeren bestemmer hvad der kan tilgås
+2. **Abstraktion**: Bruger behøver ikke kende database-strukturen
+3. **Rate limiting**: Kan begrænse hvor mange queries der sendes
+
+*API-parametre mapper ofte direkte til SQL WHERE-clauses, men du som bruger ser aldrig SQL'en!*
 
 
 ## Net neutrality og internettets fremtid
+
+**Net neutrality (netneutralitet)**
+
+* Princippet om at al internettrafik behandles ens
+* Internetudbydere må ikke:
+  * Blokere eller begrænse adgang til lovligt indhold
+  * Throttle (sænke hastigheden for) specifikke tjenester
+  * Give "fast lanes" til betalende virksomheder
+
+**Argumenter for net neutrality**
+
+* Lige adgang til information for alle
+* Beskytter innovation (små startups kan konkurrere)
+* Forhindrer censur og diskrimination
+
+**Argumenter imod**
+
+* Udbydere kan ikke optimere netværket
+* Manglende incitament til infrastrukturinvestering
+
+## Internettets fremtid: Jeppes uforpligtende gæt
+
+* Internet of Things ekspansion
+* Kunstig intelligens integration
+* Cybersikkerhed bliver stadig vigtigere
+* (mangel på) Regulering af store tech-platforme
+* Klimapåvirkning fra datacentre
 
 
 
