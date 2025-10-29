@@ -39,7 +39,7 @@ format:
           </style>
 ---
 
-## Kommunikations systemer?
+## Kommunikationssystemer
 
 Kommunikationssystemer gør det muligt at overføre information mellem enheder.
 
@@ -81,7 +81,6 @@ Effektiviteten af et kommunikationssystem afhænger af hastighed, stabilitet og 
 **Bandwidth (båndbredde)**
 
 * Måles i Mbit/s (megabit per sekund) eller Gbit/s
-* Angiver hvor meget data der kan overføres per sekund
 * Påvirker download- og uploadhastigheder
 * Typiske hastigheder i Danmark: 50-1000 Mbit/s
 
@@ -90,15 +89,11 @@ Effektiviteten af et kommunikationssystem afhænger af hastighed, stabilitet og 
 * Bruger lyslederkabler (optisk fiber) til datatransmission
 * Data sendes med lysets hastighed gennem glastynde fibre
 * Hastigheder op til 1000-5000 Mbit/s
-* Symmetriske hastigheder: samme upload og download
-* Stabilitet: ikke påvirket af elektrisk interferens
 * Dækker meget af Danmark og udvides fortsat
 
 *Test din hastighed på [speedtest.net](www.speedtest.net)*
 
 ## Radio som databærer
-
-Radiobølger kan bære digitale data:
 
 * Elektromagnetiske bølger i forskellige frekvenser
 * Forskellige bånd til forskellige formål:
@@ -114,7 +109,7 @@ Frekvens og signalstyrke påvirker kvaliteten af datatransmissionen.
 
 ## WiFi
 
-WiFi er en trådløs netværksteknologi baseret på IEEE 802.11 standarder:
+WiFi er en trådløs netværksteknologi baseret på IEEE 802.11 standarder. 
 
 **Frekvenser**
 
@@ -145,6 +140,8 @@ Komprimering reducerer filstørrelse ved at fjerne redundant information:
 * Større komprimeringsgrad
 * Eksempler: JPEG, MP3, MP4
 
+---
+
 **Hvorfor er det vigtigt?**
 
 * Reducerer båndbreddebrug ved transmission
@@ -161,19 +158,13 @@ Komprimering reducerer filstørrelse ved at fjerne redundant information:
 
 ## Not a giant network nor a giant computer
 
-Internettet er hverken ét gigantisk netværk eller én stor computer:
+Internettet er hverken ét gigantisk netværk eller én stor computer.
 
 **Decentraliseret struktur**
 
 * Bestående af tusindvis af sammenkoblede netværk
 * Hver organisation/udbyder opererer sit eget netværk
 * Netværkene kommunikerer via standardprotokoller (TCP/IP)
-
-**Packet switching**
-
-* Data opdeles i små pakker
-* Hver pakke finder sin egen vej til destinationen
-* Pakker samles igen ved modtageren
 
 **Redundans og robusthed**
 
@@ -215,6 +206,8 @@ Anonymitet på internettet er begrænset:
 * [panopticlick.eff.org](panopticlick.eff.org) viser hvor unik din browser er
 * Jo mere unik, jo lettere at spore
 
+---
+
 **Mere privatliv**
 
 * VPN skjuler IP-adresse
@@ -241,6 +234,8 @@ IoT refererer til fysiske objekter med internet-forbindelse:
 * Kan fjernstyres og automatiseres
 * Ofte ressourcebegrænsede enheder
 
+---
+
 **Udfordringer**
 
 * Sikkerhed: mange IoT-enheder har svage sikkerhedsmekanismer
@@ -258,7 +253,6 @@ IoT refererer til fysiske objekter med internet-forbindelse:
 
 * Data på sociale medier er en gevaldig gråzone ift. persondata
 * Som udgangspunkt har man hjemmel til at behandle data, som personer har frivilligt har gjort offentligt tilgængeligt
-* MEN: Hvornår kan noget siges at være "offentligt" på sociale medier, og er personen opmærksom på, at de har gjort det offentligt?
 * Offentliggjort persondata er i øvrigt stadig persondata, så krav til opbevaring og oplysningspligt gælder i princippet stadig
 
 ---
@@ -266,8 +260,6 @@ IoT refererer til fysiske objekter med internet-forbindelse:
 #### `robots.txt`
 
 *`robots.txt` er en gammel konvention til at sætte betingelser for, hvad en bot (altså en scraper) må på hjemmesiden.*      
-
-* Det er ikke et juridisk dokument, så man kan ikke retsforfølges for ikke at følge robots.txt, men typisk hænger robots.txt sammen med brugsbetingelserne (som man i nogen tilfælde kan retsforfølges på baggrund af).       
 
 ::: {style="font-size: 1.7em;"}
 ```
@@ -278,7 +270,7 @@ Allow: /
 ```
 :::
 
-## Tilgå internettet med Python
+# Tilgå internettet med Python
 
 ## HTTP requests
 
@@ -570,6 +562,8 @@ AND kommunekode = '0851';
   * Blokere eller begrænse adgang til lovligt indhold
   * Throttle (sænke hastigheden for) specifikke tjenester
   * Give "fast lanes" til betalende virksomheder
+
+---
 
 **Argumenter for net neutrality**
 
